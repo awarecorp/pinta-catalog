@@ -1,0 +1,23 @@
+schema_version: 1
+id: pinta-copilot
+name: Pinta Copilot
+version: 0.12.2-rc.6
+runtime: node
+artifact:
+  type: npm-tarball
+  url: https://registry.npmjs.org/@pinta-ai/pinta-copilot/-/pinta-copilot-0.12.2-rc.6.tgz
+  sha256: "8e7f198a515616f68297b09a126db28ffe73548c59a583f5f76e3fd8593fb500"
+  entrypoint: package/dist/index.js
+ingest:
+  via: manager
+  type: copilot
+targets:
+  - client: copilot
+    install:
+      type: copilot
+      dist_root: package/dist
+      env_file_keys:
+        COPILOT_PLUGIN_OPTION_ENDPOINT: relay-endpoint
+        COPILOT_PLUGIN_OPTION_HEADERS: relay-token
+guard:
+  evaluates: true
