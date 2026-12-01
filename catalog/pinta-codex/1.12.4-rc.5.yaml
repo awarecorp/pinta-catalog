@@ -1,0 +1,24 @@
+schema_version: 1
+id: pinta-codex
+name: Pinta Codex
+version: 1.12.4-rc.5
+runtime: node
+artifact:
+  type: npm-tarball
+  url: https://registry.npmjs.org/@pinta-ai/pinta-codex/-/pinta-codex-1.12.4-rc.5.tgz
+  sha256: "9a60dde5934b7f0495748e42c1ffb97106a60e112cfcc6e8bd5624b286099c3c"
+  entrypoint: package/dist/index.js
+ingest:
+  via: manager
+  type: codex
+targets:
+  - client: codex
+    install:
+      type: codex-plugin
+      dist_root: package/dist
+      hooks_template: package/hooks.json
+      env_file_keys:
+        OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: relay-endpoint
+        OTEL_EXPORTER_OTLP_HEADERS: relay-token
+guard:
+  evaluates: true
